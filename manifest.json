@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "DevLens",
+  "version": "1.0",
+  "description": "Capture DOM elements and display their info in a clean overlay.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Toggle DevLens"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["styles.css"],
+      "js": ["content.js"]
+    }
+  ]
+}
